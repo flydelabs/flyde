@@ -24,7 +24,7 @@ export function registerImportUpdater(context: vscode.ExtensionContext): void {
             edit.replace(uri, new vscode.Range(document.positionAt(0), document.positionAt(original.length)), updated);
           }
         } catch (error) {
-          // Abort the edit set instead of silently leaving half the imports stale.
+          // Reject this edit set rather than returning partially computed edits.
           throw new Error(`Cannot update Flyde imports in ${uri.fsPath}: ${String(error)}`);
         }
       }
