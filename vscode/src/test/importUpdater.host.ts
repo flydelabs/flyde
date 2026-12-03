@@ -8,7 +8,15 @@ import { registerImportUpdater } from "../importUpdater";
 export async function run(): Promise<void> {
   const root = path.join(vscode.workspace.workspaceFolders![0].uri.fsPath, `rename-${Date.now()}`);
   const subscriptions: vscode.Disposable[] = [];
-  registerImportUpdater({ subscriptions } as vscode.ExtensionContext);
+  if (process.env.FLYDE_FULL_ACTIVATION === "1") {
+    const extension = vscode.extensions.getExtension("flyde.flyde-vscode");
+    assert.ok(extension, "Flyde development extension must be present");
+    await extension.activate();
+    assert.ok(extension.isActive);
+    console.log("PASS: full Flyde extension activated");
+  } else {
+    registerImportUpdater({ subscriptions } as vscode.ExtensionContext);
+  }
   const uri = (name: string) => vscode.Uri.file(path.join(root, name));
   const text = (reference: string) => `# original\nnode:\n  instances:\n    - source:\n        type: file\n        data: ${reference}\n`;
   try {
