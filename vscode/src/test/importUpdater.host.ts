@@ -19,6 +19,8 @@ export async function run(): Promise<void> {
   }
   const uri = (name: string) => vscode.Uri.file(path.join(root, name));
   const text = (reference: string) => `# original\nnode:\n  instances:\n    - source:\n        type: file\n        data: ${reference}\n`;
+  const pause = () => process.env.FLYDE_DEMO === "1"
+    ? new Promise(resolve => setTimeout(resolve, 12000)) : Promise.resolve();
   try {
     await fs.mkdir(path.join(root, "lib"), { recursive: true });
     await fs.writeFile(uri("child.flyde").fsPath, "node: {}\n");
@@ -27,6 +29,7 @@ export async function run(): Promise<void> {
     const editor = await vscode.window.showTextDocument(document);
     await editor.edit(builder => builder.insert(new vscode.Position(0, 0), "# unsaved edit\n"));
     assert.ok(document.isDirty);
+    await pause();
     const rename = new vscode.WorkspaceEdit();
     rename.renameFile(uri("child.flyde"), uri("lib/child.flyde"));
     assert.ok(await vscode.workspace.applyEdit(rename));
@@ -35,17 +38,20 @@ export async function run(): Promise<void> {
     assert.ok(document.isDirty, "rename must not silently save the referring flow");
     assert.match(await fs.readFile(uri("main.flyde").fsPath, "utf8"), /data: .\/child.flyde/);
     console.log("PASS: real rename event preserves unsaved document content and does not overwrite disk");
+    await pause();
 
     const folderRename = new vscode.WorkspaceEdit();
     folderRename.renameFile(uri("lib"), uri("moved"));
     assert.ok(await vscode.workspace.applyEdit(folderRename));
     assert.match(document.getText(), /data: .\/moved\/child.flyde/);
     console.log("PASS: real directory rename updates referring document");
+    await pause();
     await vscode.commands.executeCommand("undo");
     assert.match(document.getText(), /data: .\/lib\/child.flyde/);
     await fs.stat(uri("lib/child.flyde").fsPath);
     assert.match(document.getText(), /# unsaved edit/);
     console.log("PASS: undo restores directory and import without losing unsaved content");
+    await pause();
   } finally {
     subscriptions.forEach(item => item.dispose());
   }
