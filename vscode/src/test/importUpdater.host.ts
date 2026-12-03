@@ -2,6 +2,7 @@ import * as vscode from "vscode";
 import * as assert from "assert";
 import * as path from "path";
 import * as fs from "fs/promises";
+import { parse } from "yaml";
 import { registerImportUpdater } from "../importUpdater";
 
 // May run in an isolated extension host without activating the full Flyde app.
@@ -25,6 +26,8 @@ export async function run(): Promise<void> {
     await fs.mkdir(path.join(root, "lib"), { recursive: true });
     await fs.writeFile(uri("child.flyde").fsPath, "node: {}\n");
     await fs.writeFile(uri("main.flyde").fsPath, text("./child.flyde"));
+    await fs.writeFile(uri("legacy.flyde").fsPath, 'imports:\n  "@flyde/nodes": []\n  child.flyde: [Child]\nnode: {}\n');
+    const legacy = await vscode.workspace.openTextDocument(uri("legacy.flyde"));
     const document = await vscode.workspace.openTextDocument(uri("main.flyde"));
     const editor = await vscode.window.showTextDocument(document);
     await editor.edit(builder => builder.insert(new vscode.Position(0, 0), "# unsaved edit\n"));
@@ -34,6 +37,7 @@ export async function run(): Promise<void> {
     rename.renameFile(uri("child.flyde"), uri("lib/child.flyde"));
     assert.ok(await vscode.workspace.applyEdit(rename));
     assert.match(document.getText(), /data: .\/lib\/child.flyde/);
+    assert.deepStrictEqual(parse(legacy.getText()).imports, { "@flyde/nodes": [], "./lib/child.flyde": ["Child"] });
     assert.match(document.getText(), /# unsaved edit/);
     assert.ok(document.isDirty, "rename must not silently save the referring flow");
     assert.match(await fs.readFile(uri("main.flyde").fsPath, "utf8"), /data: .\/child.flyde/);
@@ -44,13 +48,16 @@ export async function run(): Promise<void> {
     folderRename.renameFile(uri("lib"), uri("moved"));
     assert.ok(await vscode.workspace.applyEdit(folderRename));
     assert.match(document.getText(), /data: .\/moved\/child.flyde/);
+    assert.deepStrictEqual(parse(legacy.getText()).imports, { "@flyde/nodes": [], "./moved/child.flyde": ["Child"] });
     console.log("PASS: real directory rename updates referring document");
     await pause();
     await vscode.commands.executeCommand("undo");
     assert.match(document.getText(), /data: .\/lib\/child.flyde/);
+    assert.deepStrictEqual(parse(legacy.getText()).imports, { "@flyde/nodes": [], "./lib/child.flyde": ["Child"] });
     await fs.stat(uri("lib/child.flyde").fsPath);
     assert.match(document.getText(), /# unsaved edit/);
     console.log("PASS: undo restores directory and import without losing unsaved content");
+    console.log("PASS: legacy imports follow file/directory renames and undo; package bindings unchanged");
     await pause();
   } finally {
     subscriptions.forEach(item => item.dispose());
