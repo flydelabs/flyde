@@ -32,6 +32,7 @@ export async function run(): Promise<void> {
     const editor = await vscode.window.showTextDocument(document);
     await editor.edit(builder => builder.insert(new vscode.Position(0, 0), "# unsaved edit\n"));
     assert.ok(document.isDirty);
+    if (process.env.FLYDE_TRACE === "1") console.log("FLYDE_TRACE " + JSON.stringify({ stage: "Before rename (unsaved edit)", modern: document.getText(), legacy: legacy.getText() }));
     await pause();
     const rename = new vscode.WorkspaceEdit();
     rename.renameFile(uri("child.flyde"), uri("lib/child.flyde"));
@@ -42,6 +43,7 @@ export async function run(): Promise<void> {
     assert.ok(document.isDirty, "rename must not silently save the referring flow");
     assert.match(await fs.readFile(uri("main.flyde").fsPath, "utf8"), /data: .\/child.flyde/);
     console.log("PASS: real rename event preserves unsaved document content and does not overwrite disk");
+    if (process.env.FLYDE_TRACE === "1") console.log("FLYDE_TRACE " + JSON.stringify({ stage: "After file rename into lib", modern: document.getText(), legacy: legacy.getText() }));
     await pause();
 
     const folderRename = new vscode.WorkspaceEdit();
@@ -50,6 +52,7 @@ export async function run(): Promise<void> {
     assert.match(document.getText(), /data: .\/moved\/child.flyde/);
     assert.deepStrictEqual(parse(legacy.getText()).imports, { "@flyde/nodes": [], "./moved/child.flyde": ["Child"] });
     console.log("PASS: real directory rename updates referring document");
+    if (process.env.FLYDE_TRACE === "1") console.log("FLYDE_TRACE " + JSON.stringify({ stage: "After directory rename lib to moved", modern: document.getText(), legacy: legacy.getText() }));
     await pause();
     await vscode.commands.executeCommand("undo");
     assert.match(document.getText(), /data: .\/lib\/child.flyde/);
@@ -58,6 +61,7 @@ export async function run(): Promise<void> {
     assert.match(document.getText(), /# unsaved edit/);
     console.log("PASS: undo restores directory and import without losing unsaved content");
     console.log("PASS: legacy imports follow file/directory renames and undo; package bindings unchanged");
+    if (process.env.FLYDE_TRACE === "1") console.log("FLYDE_TRACE " + JSON.stringify({ stage: "After undo: lib restored, unsaved edit retained", modern: document.getText(), legacy: legacy.getText() }));
     await pause();
   } finally {
     subscriptions.forEach(item => item.dispose());
