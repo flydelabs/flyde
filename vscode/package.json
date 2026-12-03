@@ -23,6 +23,7 @@
     "FBP"
   ],
   "scripts": {
+    "test:imports": "node --test src/test/importPaths.test.cjs",
     "vscode:prepackage": "npm run build",
     "link-all": "npm link @flyde/core @flyde/loader @flyde/dev-server @flyde/editor @flyde/nodes",
     "update-all": "npm update @flyde/core @flyde/loader @flyde/dev-server @flyde/editor",
