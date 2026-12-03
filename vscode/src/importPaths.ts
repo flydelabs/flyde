@@ -1,5 +1,5 @@
 import * as path from "path";
-import { isMap, isSeq, parseDocument } from "yaml";
+import { isMap, isSeq, isScalar, parseDocument } from "yaml";
 
 export interface PathMove { oldPath: string; newPath: string }
 
@@ -19,6 +19,30 @@ export function rewriteImportPaths(text: string, file: string, moves: readonly P
   if (document.errors.length || !isMap(document.contents)) return text;
   const newFile = movedPath(file, moves);
   let changed = false;
+  const rewrite = (original: string): string => {
+    const target = path.resolve(path.dirname(file), original);
+    const newTarget = movedPath(target, moves);
+    if (newFile === file && newTarget === target) return original;
+    let relative = path.relative(path.dirname(newFile), newTarget);
+    if (path.isAbsolute(relative)) return original;
+    relative = relative.split(path.sep).join("/");
+    if (!relative.startsWith(".")) relative = "./" + relative;
+    return relative;
+  };
+  const imports = document.get("imports", true);
+  if (isMap(imports)) {
+    for (const entry of imports.items) {
+      if (!isScalar(entry.key) || typeof entry.key.value !== "string") continue;
+      const original = entry.key.value;
+      // Match the loader migration's file imports, not package specifiers.
+      if (!/\.flyde(?:\.ts|\.js)?$/.test(original)) continue;
+      const updated = rewrite(original);
+      if (updated !== original) {
+        entry.key.value = updated;
+        changed = true;
+      }
+    }
+  }
   const visitNode = (node: unknown): void => {
     if (!isMap(node)) return;
     const instances = node.get("instances", true);
@@ -30,13 +54,7 @@ export function rewriteImportPaths(text: string, file: string, moves: readonly P
       if (source.get("type") === "inline") visitNode(source.get("data", true));
       const original = source.get("data");
       if (source.get("type") !== "file" || typeof original !== "string") continue;
-      const target = path.resolve(path.dirname(file), original);
-      const newTarget = movedPath(target, moves);
-      if (newFile === file && newTarget === target) continue;
-      let relative = path.relative(path.dirname(newFile), newTarget);
-      if (path.isAbsolute(relative)) continue;
-      relative = relative.split(path.sep).join("/");
-      if (!relative.startsWith(".")) relative = "./" + relative;
+      const relative = rewrite(original);
       if (relative !== original) {
         source.set("data", relative);
         changed = true;

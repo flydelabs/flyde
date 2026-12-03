@@ -52,3 +52,14 @@ test('invalid, non-flow and unchanged documents are not rewritten', () => {
     assert.equal(rewriteImportPaths(text, file('main.flyde'), [move('unrelated', 'elsewhere')]), text);
   }
 });
+test('legacy import keys follow moved code files without changing package imports', () => {
+  const text = '# legacy\nimports:\n  "@flyde/nodes": []\n  bob.flyde.ts: [Bob] # keep names\nnode: {}\n';
+  const result = rewriteImportPaths(text, file('main.flyde'), [move('bob.flyde.ts', 'lib/bob.flyde.ts')]);
+  assert.deepEqual(yaml.parse(result).imports, { '@flyde/nodes': [], './lib/bob.flyde.ts': ['Bob'] });
+  assert.match(result, /# keep names/);
+});
+test('legacy import swaps retain both original binding lists', () => {
+  const text = 'imports:\n  a.flyde: [A]\n  b.flyde: [B]\nnode: {}\n';
+  const result = rewriteImportPaths(text, file('main.flyde'), [move('a.flyde', 'b.flyde'), move('b.flyde', 'a.flyde')]);
+  assert.deepEqual(yaml.parse(result).imports, { './b.flyde': ['A'], './a.flyde': ['B'] });
+});
