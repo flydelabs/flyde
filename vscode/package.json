@@ -45,7 +45,9 @@
     "release": "vsce package --no-yarn && vsce publish minor"
   },
   "main": "./out/extension.js",
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:**/*.flyde"
+  ],
   "contributes": {
     "customEditors": [
       {
@@ -197,6 +199,11 @@
           "type": "boolean",
           "default": true,
           "description": "Enable anonymous usage analytics to help improve Flyde. No personal information is collected."
+        },
+        "flyde.updateImportsOnFileMove": {
+          "type": "boolean",
+          "default": true,
+          "description": "Update imports in .flyde files when files or folders are moved or renamed."
         }
       }
     }
