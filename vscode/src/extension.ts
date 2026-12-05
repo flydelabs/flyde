@@ -15,6 +15,7 @@ import { activateReporter, reportEvent, analytics } from "./analytics";
 import { showFirstRunPrivacyNotice, showPrivacySettings } from "./privacyNotice";
 
 import { Template, getTemplates, scaffoldTemplate } from "./templateUtils";
+import { registerUpdateImportsOnRename } from "./updateImportsOnRename";
 
 // the application insights key (also known as instrumentation key)
 
@@ -94,6 +95,8 @@ export function activate(context: vscode.ExtensionContext) {
       })
     );
   });
+
+  registerUpdateImportsOnRename(context);
 
   const openAsTextHandler = async (uri: vscode.Uri) => {
     const document = await vscode.workspace.openTextDocument(uri);
