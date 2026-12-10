@@ -7,9 +7,10 @@ import {
 } from "@flyde/core";
 
 import * as _Nodes from "@flyde/nodes/dist/all";
-import { join } from "path";
-import { existsSync, readFileSync } from "fs";
+import { basename, join } from "path";
+import { existsSync, readdirSync, readFileSync } from "fs";
 import { resolveImportablePaths } from "./resolveImportablePaths";
+import { findRootFromFile } from "../../auto-root";
 import { deserializeFlowByPath } from "../../serdes";
 import { ReferencedNodeFinder } from "./../ReferencedNodeFinder";
 import { resolveCodeNodeDependencies } from "./serverUtils";
@@ -135,7 +136,17 @@ export function createServerReferencedNodeFinder(
         return nodeWrapper;
       }
       case "file": {
-        const fullFilePath = join(fullFlowPath, "..", instance.source.data);
+        let fullFilePath = join(fullFlowPath, "..", instance.source.data);
+
+        // The imported file may have been moved to a different folder (#112).
+        // If the stored relative path no longer exists, re-locate it by
+        // base name within the project root.
+        if (!existsSync(fullFilePath)) {
+          const movedFilePath = findMovedFlydeFile(fullFlowPath, instance.source.data);
+          if (movedFilePath) {
+            fullFilePath = movedFilePath;
+          }
+        }
 
         // Check if the file is a .flyde file (visual flow)
         if (fullFilePath.endsWith('.flyde')) {
@@ -200,8 +211,65 @@ export function createServerReferencedNodeFinder(
   };
 }
 
+const FLYDE_FILE_EXTENSIONS = [".flyde", ".flyde.js", ".flyde.ts"];
+
+// Base-name fallback for moved imports (#112): breadth-first search under
+// the project root, shallowest match wins, max depth 7 (same as the vscode scan).
+function findMovedFlydeFile(fullFlowPath: string, importPath: string): string | null {
+  const fileName = basename(importPath);
+
+  if (!FLYDE_FILE_EXTENSIONS.some((ext) => fileName.endsWith(ext))) {
+    return null;
+  }
+
+  const rootPath = findRootFromFile(fullFlowPath);
+  if (!rootPath) {
+    return null;
+  }
+
+  let level: string[] = [rootPath];
+
+  for (let depth = 0; depth < 7 && level.length > 0; depth++) {
+    const nextLevel: string[] = [];
+
+    for (const dir of level) {
+      let entries;
+      try {
+        entries = readdirSync(dir, { withFileTypes: true });
+      } catch (e) {
+        continue;
+      }
+
+      for (const entry of entries) {
+        if (entry.name === "node_modules" || entry.name.startsWith(".")) {
+          continue;
+        }
+
+        const fullPath = join(dir, entry.name);
+
+        if (entry.isDirectory()) {
+          nextLevel.push(fullPath);
+        } else if (entry.name === fileName) {
+          return fullPath;
+        }
+      }
+    }
+
+    level = nextLevel;
+  }
+
+  return null;
+}
+
 function getLocalOrPackagePaths(fullFlowPath: string, importPath: string) {
-  const fullImportPath = join(fullFlowPath, "..", importPath);
+  let fullImportPath = join(fullFlowPath, "..", importPath);
+
+  if (!existsSync(fullImportPath) && importPath.startsWith(".")) {
+    const movedFilePath = findMovedFlydeFile(fullFlowPath, importPath);
+    if (movedFilePath) {
+      fullImportPath = movedFilePath;
+    }
+  }
 
   if (existsSync(fullImportPath)) {
     return [fullImportPath];

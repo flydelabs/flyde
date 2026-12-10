@@ -16,7 +16,7 @@ import { spiedOutput } from "@flyde/core/dist/test-utils";
 import _ = require("lodash");
 import { resolveVisualNode } from "../resolveVisualNode";
 
-const getFixturePath = (path: string) => join(__dirname, "../../fixture", path);
+const getFixturePath = (path: string) => join(__dirname, "../../../fixture", path);
 
 describe("resolver", () => {
   it("resolves a blank .flyde file without any instances", () => {
@@ -178,6 +178,32 @@ describe("resolver", () => {
     const data = resolveFlowByPath(
       getFixturePath("a-imports-b-visual-local/a.flyde")
     );
+    const [s, r] = spiedOutput();
+    const n = dynamicNodeInput();
+    execute({
+      node: data,
+      inputs: { n },
+      outputs: { r },
+      onBubbleError: (e) => {
+        console.error("Error in test:", e);
+      },
+    });
+
+    n.subject.next(2);
+
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    assert.equal(s.lastCall.args[0], 3);
+  }).timeout(100);
+
+  it("resolves an import whose file was moved to a different folder", async () => {
+    // flow.flyde imports "../x/node.flyde", but the file was moved to
+    // "../y/node.flyde" — resolution must fall back to locating it by
+    // base name within the project root (see #112)
+    const data = resolveFlowByPath(
+      getFixturePath("moved-import/a/flow.flyde")
+    );
+
     const [s, r] = spiedOutput();
     const n = dynamicNodeInput();
     execute({
