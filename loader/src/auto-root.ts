@@ -86,7 +86,7 @@ function getCallerFile(targetFnName: string): string | null {
 /**
  * Find project root by walking up from a file path
  */
-function findRootFromFile(filePath: string): string | null {
+export function findRootFromFile(filePath: string): string | null {
   let currentDir = dirname(filePath);
   
   while (currentDir !== dirname(currentDir)) {
