@@ -1,0 +1,190 @@
+===== unit test log =====
+failed to load config from /workspaces/flyde/vitest.demo.config.ts
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Cannot find module 'vitest/config'
+Require stack:
+- /workspaces/flyde/vitest.demo.config.ts
+- /home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at Module._load (node:internal/modules/cjs/loader:1038:27)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at require (node:internal/modules/helpers:182:18)
+    at Object.<anonymous> (/workspaces/flyde/vitest.demo.config.ts:25:21)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at _require.extensions.<computed> [as .js] (file:///home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66987:16)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspaces/flyde/vitest.demo.config.ts',
+    '/home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js'
+  ]
+}
+
+
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+VITEST_EXIT=1
+
+===== demo log =====
+BEFORE:
+imports:
+  "./b.flyde": AddOne
+  "@flyde/nodes": Add
+node:
+  id: TestLocalVisualImport
+
+AFTER:
+imports:
+  "./nested/b.flyde": AddOne
+  "@flyde/nodes": Add
+node:
+  id: TestLocalVisualImport
+
+[
+  {
+    "label": "import key rewritten: \"./b.flyde\" -> \"./nested/b.flyde\"",
+    "pass": true
+  },
+  {
+    "label": "node id untouched (TestLocalVisualImport stays)",
+    "pass": true
+  },
+  {
+    "label": "package import untouched (@flyde/nodes)",
+    "pass": true
+  },
+  {
+    "label": "imports record matches rewritten text",
+    "pass": true
+  }
+]
+DEMO_EXIT=0
+
+===== run log (tail) =====
+[libx264 @ 0x613b2eb6b740] frame I:5     Avg QP:13.30  size: 24207
+[libx264 @ 0x613b2eb6b740] frame P:177   Avg QP:10.55  size:    57
+[libx264 @ 0x613b2eb6b740] frame B:524   Avg QP:13.67  size:    46
+[libx264 @ 0x613b2eb6b740] consecutive B-frames:  0.8%  0.0%  1.7% 97.5%
+[libx264 @ 0x613b2eb6b740] mb I  I16..4: 46.9% 41.8% 11.3%
+[libx264 @ 0x613b2eb6b740] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:99.9%
+[libx264 @ 0x613b2eb6b740] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.2%  0.0%  0.0%  direct: 0.0%  skip:99.8%  L0:67.5% L1:32.5% BI: 0.0%
+[libx264 @ 0x613b2eb6b740] 8x8 transform intra:41.7% inter:2.0%
+[libx264 @ 0x613b2eb6b740] coded y,uvDC,uvAC intra: 7.1% 10.8% 10.2% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x613b2eb6b740] i16 v,h,dc,p: 83% 13%  5%  0%
+[libx264 @ 0x613b2eb6b740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 76% 13% 12%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0x613b2eb6b740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 51% 18% 11%  2%  3%  4%  4%  3%  3%
+[libx264 @ 0x613b2eb6b740] i8c dc,h,v,p: 87%  8%  4%  1%
+[libx264 @ 0x613b2eb6b740] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x613b2eb6b740] ref P L0: 96.2%  0.7%  2.8%  0.3%
+[libx264 @ 0x613b2eb6b740] ref B L0: 34.9% 65.1%
+[libx264 @ 0x613b2eb6b740] ref B L1: 99.7%  0.3%
+[libx264 @ 0x613b2eb6b740] kb/s:52.78
++ ffmpeg -y -i docs/demo-rename.mp4 -vf fps=12,scale=900:-1:flags=lanczos,palettegen=max_colors=128 /tmp/demo-out/palette.png
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 14 (Debian 14.2.0-19)
+  configuration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.101 / 61. 19.101
+  libavformat    61.  7.103 / 61.  7.103
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  5.100 / 10.  5.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/demo-rename.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:23.53, start: 0.000000, bitrate: 56 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 53 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[Parsed_palettegen_2 @ 0x761f8800f600] 127(+1) colors generated out of 51061 colors; ratio=0.002487
+[Parsed_palettegen_2 @ 0x761f8800f600] Duped color: FF253A2B
+Output #0, image2, to '/tmp/demo-out/palette.png':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0(und): Video: png, rgba(pc, gbr/unknown/unknown, progressive), 16x16 [SAR 1:1 DAR 1:1], q=2-31, 200 kb/s, 12 fps, 12 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 png
+[image2 @ 0x5cead5402480] The specified filename '/tmp/demo-out/palette.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5cead5402480] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x5cead5402380] video:1KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.3 q=-0.0 Lsize=N/A time=00:00:00.08 bitrate=N/A speed=0.0258x    
++ ffmpeg -y -i docs/demo-rename.mp4 -i /tmp/demo-out/palette.png -lavfi 'fps=12,scale=900:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer' docs/demo-rename.gif
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 14 (Debian 14.2.0-19)
+  configuration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.101 / 61. 19.101
+  libavformat    61.  7.103 / 61.  7.103
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  5.100 / 10.  5.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/demo-rename.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:23.53, start: 0.000000, bitrate: 56 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 53 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+Input #1, png_pipe, from '/tmp/demo-out/palette.png':
+  Duration: N/A, bitrate: N/A
+  Stream #1:0: Video: png, rgba(pc, gbr/unknown/unknown), 16x16 [SAR 1:1 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 (h264) -> fps:default
+  Stream #1:0 (png) -> paletteuse
+  paletteuse:default -> Stream #0:0 (gif)
+Press [q] to stop, [?] for help
+Output #0, gif, to 'docs/demo-rename.gif':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: gif, pal8(pc, gbr/unknown/unknown, progressive), 900x506, q=2-31, 200 kb/s, 12 fps, 100 tbn
+      Metadata:
+        encoder         : Lavc61.19.101 gif
+frame=   37 fps=0.0 q=-0.0 size=      71KiB time=00:00:03.08 bitrate= 187.5kbits/s speed=6.14x    frame=   84 fps= 84 q=-0.0 size=     112KiB time=00:00:07.00 bitrate= 131.5kbits/s speed=6.98x    frame=  132 fps= 88 q=-0.0 size=     155KiB time=00:00:11.00 bitrate= 115.6kbits/s speed= 7.3x    frame=  168 fps= 84 q=-0.0 size=     201KiB time=00:00:14.00 bitrate= 117.6kbits/s speed=6.97x    frame=  189 fps= 75 q=-0.0 size=     252KiB time=00:00:15.75 bitrate= 131.0kbits/s speed=6.28x    frame=  214 fps= 71 q=-0.0 size=     256KiB time=00:00:17.83 bitrate= 117.6kbits/s speed=5.92x    frame=  249 fps= 71 q=-0.0 size=     256KiB time=00:00:20.75 bitrate= 101.1kbits/s speed=5.91x    [out#0/gif @ 0x640c724a8d80] video:282KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.006936%
+frame=  282 fps= 73 q=-0.0 Lsize=     282KiB time=00:00:23.50 bitrate=  98.2kbits/s speed=6.07x    
++ ls -lh docs/demo-rename.mp4 docs/demo-rename.gif
+-rw-rw-rw- 1 node node 282K Dec 11 13:41 docs/demo-rename.gif
+-rw-rw-rw- 1 node node 162K Dec 11 13:41 docs/demo-rename.mp4
++ echo ALL_DONE
+ALL_DONE
++ push_results
++ set +e
++ echo '===== unit test log ====='
++ cat /tmp/demo-out/test-log.txt
++ echo
++ echo '===== demo log ====='
++ cat /tmp/demo-out/demo-log.txt
++ echo
++ echo '===== run log (tail) ====='
++ tail -n 120 /tmp/demo-out/run.log
