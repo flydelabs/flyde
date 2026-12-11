@@ -1,36 +1,25 @@
 ===== unit test log =====
-failed to load config from /workspaces/flyde/vitest.demo.config.ts
 
-⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
-Error: Cannot find module 'vitest/config'
-Require stack:
-- /workspaces/flyde/vitest.demo.config.ts
-- /home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
-    at Module._load (node:internal/modules/cjs/loader:1038:27)
-    at Module.require (node:internal/modules/cjs/loader:1289:19)
-    at require (node:internal/modules/helpers:182:18)
-    at Object.<anonymous> (/workspaces/flyde/vitest.demo.config.ts:25:21)
-    at Module._compile (node:internal/modules/cjs/loader:1521:14)
-    at _require.extensions.<computed> [as .js] (file:///home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66987:16)
-    at Module.load (node:internal/modules/cjs/loader:1266:32)
-    at Module._load (node:internal/modules/cjs/loader:1091:12)
-    at Module.require (node:internal/modules/cjs/loader:1289:19) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/workspaces/flyde/vitest.demo.config.ts',
-    '/home/node/.npm/_npx/dbfd651715aa6ef7/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js'
-  ]
-}
+ RUN  v1.6.0 /workspaces/flyde
 
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateImportsForRenames > rewrites a relative import after the target moves to a subfolder
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateImportsForRenames > rewrites ../ imports when the target moves up
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateImportsForRenames > leaves package imports and unrelated files untouched
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateImportsForRenames > merges node ids when two imports land on the same new key
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateFlowTextForRenames > rewrites the import key line and preserves the rest
+ ✓ vscode/src/updateImportsOnRename.spec.ts > updateFlowTextForRenames > returns null when no import matches a rename
 
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:55:12
+   Duration  423ms (transform 71ms, setup 0ms, collect 66ms, tests 9ms, environment 0ms, prepare 149ms)
 
 npm notice
 npm notice New major version of npm available! 10.8.2 -> 12.2.3
 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
 npm notice To update run: npm install -g npm@12.2.3
 npm notice
-VITEST_EXIT=1
+VITEST_EXIT=0
 
 ===== demo log =====
 BEFORE:
@@ -68,24 +57,25 @@ node:
 DEMO_EXIT=0
 
 ===== run log (tail) =====
-[libx264 @ 0x613b2eb6b740] frame I:5     Avg QP:13.30  size: 24207
-[libx264 @ 0x613b2eb6b740] frame P:177   Avg QP:10.55  size:    57
-[libx264 @ 0x613b2eb6b740] frame B:524   Avg QP:13.67  size:    46
-[libx264 @ 0x613b2eb6b740] consecutive B-frames:  0.8%  0.0%  1.7% 97.5%
-[libx264 @ 0x613b2eb6b740] mb I  I16..4: 46.9% 41.8% 11.3%
-[libx264 @ 0x613b2eb6b740] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:99.9%
-[libx264 @ 0x613b2eb6b740] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.2%  0.0%  0.0%  direct: 0.0%  skip:99.8%  L0:67.5% L1:32.5% BI: 0.0%
-[libx264 @ 0x613b2eb6b740] 8x8 transform intra:41.7% inter:2.0%
-[libx264 @ 0x613b2eb6b740] coded y,uvDC,uvAC intra: 7.1% 10.8% 10.2% inter: 0.0% 0.0% 0.0%
-[libx264 @ 0x613b2eb6b740] i16 v,h,dc,p: 83% 13%  5%  0%
-[libx264 @ 0x613b2eb6b740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 76% 13% 12%  0%  0%  0%  0%  0%  0%
-[libx264 @ 0x613b2eb6b740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 51% 18% 11%  2%  3%  4%  4%  3%  3%
-[libx264 @ 0x613b2eb6b740] i8c dc,h,v,p: 87%  8%  4%  1%
-[libx264 @ 0x613b2eb6b740] Weighted P-Frames: Y:0.0% UV:0.0%
-[libx264 @ 0x613b2eb6b740] ref P L0: 96.2%  0.7%  2.8%  0.3%
-[libx264 @ 0x613b2eb6b740] ref B L0: 34.9% 65.1%
-[libx264 @ 0x613b2eb6b740] ref B L1: 99.7%  0.3%
-[libx264 @ 0x613b2eb6b740] kb/s:52.78
+frame=  706 fps= 95 q=-1.0 Lsize=     167KiB time=00:00:23.46 bitrate=  58.1kbits/s speed=3.16x    
+[libx264 @ 0x55f18b64f740] frame I:5     Avg QP:13.35  size: 25170
+[libx264 @ 0x55f18b64f740] frame P:177   Avg QP:10.56  size:    58
+[libx264 @ 0x55f18b64f740] frame B:524   Avg QP:13.67  size:    47
+[libx264 @ 0x55f18b64f740] consecutive B-frames:  0.8%  0.0%  1.7% 97.5%
+[libx264 @ 0x55f18b64f740] mb I  I16..4: 46.5% 41.8% 11.7%
+[libx264 @ 0x55f18b64f740] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:99.9%
+[libx264 @ 0x55f18b64f740] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.2%  0.0%  0.0%  direct: 0.0%  skip:99.8%  L0:67.3% L1:32.7% BI: 0.0%
+[libx264 @ 0x55f18b64f740] 8x8 transform intra:41.8% inter:1.9%
+[libx264 @ 0x55f18b64f740] coded y,uvDC,uvAC intra: 7.3% 11.1% 10.6% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x55f18b64f740] i16 v,h,dc,p: 82% 13%  5%  0%
+[libx264 @ 0x55f18b64f740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 75% 13% 12%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0x55f18b64f740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 51% 18% 11%  2%  3%  4%  4%  3%  3%
+[libx264 @ 0x55f18b64f740] i8c dc,h,v,p: 87%  9%  4%  1%
+[libx264 @ 0x55f18b64f740] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x55f18b64f740] ref P L0: 95.7%  0.7%  3.0%  0.7%
+[libx264 @ 0x55f18b64f740] ref B L0: 36.3% 63.7%
+[libx264 @ 0x55f18b64f740] ref B L1: 99.7%  0.3%
+[libx264 @ 0x55f18b64f740] kb/s:54.59
 + ffmpeg -y -i docs/demo-rename.mp4 -vf fps=12,scale=900:-1:flags=lanczos,palettegen=max_colors=128 /tmp/demo-out/palette.png
 ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
   built with gcc 14 (Debian 14.2.0-19)
@@ -104,8 +94,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/demo-rename.mp4':
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf61.7.103
-  Duration: 00:00:23.53, start: 0.000000, bitrate: 56 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 53 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+  Duration: 00:00:23.53, start: 0.000000, bitrate: 57 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 54 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
       Metadata:
         handler_name    : VideoHandler
         vendor_id       : [0][0][0][0]
@@ -113,8 +103,7 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/demo-rename.mp4':
 Stream mapping:
   Stream #0:0 -> #0:0 (h264 (native) -> png (native))
 Press [q] to stop, [?] for help
-[Parsed_palettegen_2 @ 0x761f8800f600] 127(+1) colors generated out of 51061 colors; ratio=0.002487
-[Parsed_palettegen_2 @ 0x761f8800f600] Duped color: FF253A2B
+[Parsed_palettegen_2 @ 0x7ff83400f600] 127(+1) colors generated out of 53572 colors; ratio=0.002371
 Output #0, image2, to '/tmp/demo-out/palette.png':
   Metadata:
     major_brand     : isom
@@ -126,10 +115,10 @@ Output #0, image2, to '/tmp/demo-out/palette.png':
         handler_name    : VideoHandler
         vendor_id       : [0][0][0][0]
         encoder         : Lavc61.19.101 png
-[image2 @ 0x5cead5402480] The specified filename '/tmp/demo-out/palette.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x5cead5402480] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x5cead5402380] video:1KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.3 q=-0.0 Lsize=N/A time=00:00:00.08 bitrate=N/A speed=0.0258x    
+[image2 @ 0x59a4aa347480] The specified filename '/tmp/demo-out/palette.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x59a4aa347480] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x59a4aa347380] video:1KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.3 q=-0.0 Lsize=N/A time=00:00:00.08 bitrate=N/A speed=0.0266x    
 + ffmpeg -y -i docs/demo-rename.mp4 -i /tmp/demo-out/palette.png -lavfi 'fps=12,scale=900:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer' docs/demo-rename.gif
 ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
   built with gcc 14 (Debian 14.2.0-19)
@@ -148,8 +137,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/demo-rename.mp4':
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf61.7.103
-  Duration: 00:00:23.53, start: 0.000000, bitrate: 56 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 53 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+  Duration: 00:00:23.53, start: 0.000000, bitrate: 57 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 54 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
       Metadata:
         handler_name    : VideoHandler
         vendor_id       : [0][0][0][0]
@@ -171,11 +160,11 @@ Output #0, gif, to 'docs/demo-rename.gif':
   Stream #0:0: Video: gif, pal8(pc, gbr/unknown/unknown, progressive), 900x506, q=2-31, 200 kb/s, 12 fps, 100 tbn
       Metadata:
         encoder         : Lavc61.19.101 gif
-frame=   37 fps=0.0 q=-0.0 size=      71KiB time=00:00:03.08 bitrate= 187.5kbits/s speed=6.14x    frame=   84 fps= 84 q=-0.0 size=     112KiB time=00:00:07.00 bitrate= 131.5kbits/s speed=6.98x    frame=  132 fps= 88 q=-0.0 size=     155KiB time=00:00:11.00 bitrate= 115.6kbits/s speed= 7.3x    frame=  168 fps= 84 q=-0.0 size=     201KiB time=00:00:14.00 bitrate= 117.6kbits/s speed=6.97x    frame=  189 fps= 75 q=-0.0 size=     252KiB time=00:00:15.75 bitrate= 131.0kbits/s speed=6.28x    frame=  214 fps= 71 q=-0.0 size=     256KiB time=00:00:17.83 bitrate= 117.6kbits/s speed=5.92x    frame=  249 fps= 71 q=-0.0 size=     256KiB time=00:00:20.75 bitrate= 101.1kbits/s speed=5.91x    [out#0/gif @ 0x640c724a8d80] video:282KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.006936%
-frame=  282 fps= 73 q=-0.0 Lsize=     282KiB time=00:00:23.50 bitrate=  98.2kbits/s speed=6.07x    
+frame=   30 fps=0.0 q=-0.0 size=      71KiB time=00:00:02.50 bitrate= 231.5kbits/s speed=4.99x    frame=   68 fps= 68 q=-0.0 size=     113KiB time=00:00:05.66 bitrate= 163.1kbits/s speed=5.65x    frame=  108 fps= 72 q=-0.0 size=     152KiB time=00:00:09.00 bitrate= 138.4kbits/s speed=5.99x    frame=  146 fps= 73 q=-0.0 size=     202KiB time=00:00:12.16 bitrate= 135.8kbits/s speed=6.07x    frame=  183 fps= 73 q=-0.0 size=     206KiB time=00:00:15.25 bitrate= 110.7kbits/s speed=6.09x    frame=  216 fps= 72 q=-0.0 size=     256KiB time=00:00:18.00 bitrate= 116.5kbits/s speed=5.99x    frame=  240 fps= 68 q=-0.0 size=     256KiB time=00:00:20.00 bitrate= 104.9kbits/s speed= 5.7x    frame=  271 fps= 68 q=-0.0 size=     256KiB time=00:00:22.58 bitrate=  92.9kbits/s speed=5.64x    [out#0/gif @ 0x5b78ae831d80] video:292KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.006681%
+frame=  282 fps= 68 q=-0.0 Lsize=     292KiB time=00:00:23.50 bitrate= 101.9kbits/s speed=5.67x    
 + ls -lh docs/demo-rename.mp4 docs/demo-rename.gif
--rw-rw-rw- 1 node node 282K Dec 11 13:41 docs/demo-rename.gif
--rw-rw-rw- 1 node node 162K Dec 11 13:41 docs/demo-rename.mp4
+-rw-rw-rw- 1 node root 293K Dec 11 13:55 docs/demo-rename.gif
+-rw-rw-rw- 1 node root 167K Dec 11 13:55 docs/demo-rename.mp4
 + echo ALL_DONE
 ALL_DONE
 + push_results
