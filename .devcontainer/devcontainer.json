@@ -1,1 +1,0 @@
-{"image":"mcr.microsoft.com/devcontainers/typescript-node:20","name":"flyde-demo-verify","postCreateCommand":"bash .devcontainer/run-demo.sh","remoteUser":"node"}
