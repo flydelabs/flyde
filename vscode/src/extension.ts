@@ -15,6 +15,7 @@ import { activateReporter, reportEvent, analytics } from "./analytics";
 import { showFirstRunPrivacyNotice, showPrivacySettings } from "./privacyNotice";
 
 import { Template, getTemplates, scaffoldTemplate } from "./templateUtils";
+import { updateFlowTextForRenames } from "./updateImportsOnRename";
 
 // the application insights key (also known as instrumentation key)
 
@@ -104,6 +105,39 @@ export function activate(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand("flyde.openAsText", openAsTextHandler)
+  );
+
+  // Keep .flyde imports working when an imported file is moved/renamed:
+  // flows reference imports by relative path (e.g. "./b.flyde"), so rewrite
+  // those keys in every workspace flow that pointed at the old location.
+  context.subscriptions.push(
+    vscode.workspace.onDidRenameFiles(async (event) => {
+      const renames = event.files
+        .filter(
+          (f) =>
+            f.oldUri.fsPath.endsWith(".flyde") ||
+            f.newUri.fsPath.endsWith(".flyde")
+        )
+        .map((f) => ({ oldPath: f.oldUri.fsPath, newPath: f.newUri.fsPath }));
+      if (renames.length === 0) {
+        return;
+      }
+      const flowUris = await vscode.workspace.findFiles("**/*.flyde");
+      for (const uri of flowUris) {
+        try {
+          const bytes = await fs.readFile(uri);
+          const text = Buffer.from(bytes).toString("utf8");
+          const updated = updateFlowTextForRenames(uri.fsPath, text, renames);
+          if (updated !== null) {
+            await fs.writeFile(uri, Buffer.from(updated, "utf8"));
+          }
+        } catch (e) {
+          debugOutputChannel.appendLine(
+            `Failed to update imports in ${uri.fsPath} after rename: ${e}`
+          );
+        }
+      }
+    })
   );
 
   function getWorkspaceRootPath(): vscode.Uri | undefined {
