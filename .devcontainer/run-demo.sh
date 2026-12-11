@@ -32,8 +32,7 @@ sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3 python3-pip >/dev/n
 pip3 install --quiet --break-system-packages pillow || pip3 install --quiet --user pillow
 
 cat > vitest.demo.config.ts <<'EOF'
-import { defineConfig } from "vitest/config";
-export default defineConfig({ test: { globals: true, include: ["vscode/src/updateImportsOnRename.spec.ts"] } });
+export default { test: { globals: true, include: ["vscode/src/updateImportsOnRename.spec.ts"] } };
 EOF
 npx -y vitest@1.6.0 run --config vitest.demo.config.ts --reporter=verbose 2>&1 | tee /tmp/demo-out/test-log.txt
 echo "VITEST_EXIT=${PIPESTATUS[0]}" >> /tmp/demo-out/test-log.txt
