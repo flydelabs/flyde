@@ -218,6 +218,28 @@ suite("Extension Test Suite", () => {
   });
 
   suite("Nested Flows", () => {
+    test("updates an open parent flow when VS Code moves its child", async () => {
+      await vscode.extensions.getExtension("flyde.flyde-vscode")!.activate();
+      const dir = vscode.Uri.file(path.join(tmpDir, "move-child"));
+      await vscode.workspace.fs.copy(vscode.Uri.file(buildTestFilePath("nested-flows")), dir);
+      await vscode.workspace.fs.createDirectory(vscode.Uri.joinPath(dir, "lib"));
+      const parent = vscode.Uri.joinPath(dir, "ParentFlow.flyde");
+      const doc = await vscode.workspace.openTextDocument(parent);
+      const before = doc.getText();
+
+      const move = new vscode.WorkspaceEdit();
+      move.renameFile(
+        vscode.Uri.joinPath(dir, "ChildFlow.flyde"),
+        vscode.Uri.joinPath(dir, "lib", "ChildFlow.flyde")
+      );
+      assert(await vscode.workspace.applyEdit(move));
+
+      await eventually(async () => {
+        assert.strictEqual(doc.getText(), before.replace("./ChildFlow.flyde", '"./lib/ChildFlow.flyde"'));
+      }, 4000);
+      assert(await doc.save());
+    });
+
     test("handles adding nested flows and properly loads flows after adding them", async () => {
       const testFile = path.join(tmpDir, "nested-flows", "ParentFlow.flyde");
       await openFlydeFile(testFile);

@@ -151,11 +151,12 @@ export const VSCodeFlowEditor: React.FC<BootstrapData> = ({
   useEffect(() => {
     return ports.onExternalFlowChange(({ flow }) => {
       if (isEqual(flow, editorState.flow) === false) {
+        debouncedSaveFile.cancel();
         setEditorState((state) => ({ ...state, flow }));
         lastChangeReason.current = "external-changes";
       }
     });
-  }, [editorState.flow, ports]);
+  }, [editorState.flow, ports, debouncedSaveFile]);
 
   useEffect(() => {
     if (!didMount.current) {
@@ -163,8 +164,8 @@ export const VSCodeFlowEditor: React.FC<BootstrapData> = ({
     } else {
       if (lastChangeReason.current !== "external-changes") {
         debouncedSaveFile(editorState.flow, relativeFile);
-        lastChangeReason.current = "n/a";
       }
+      lastChangeReason.current = "n/a";
     }
   }, [editorState.flow, debouncedSaveFile, relativeFile]);
 

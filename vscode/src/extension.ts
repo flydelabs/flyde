@@ -15,6 +15,7 @@ import { activateReporter, reportEvent, analytics } from "./analytics";
 import { showFirstRunPrivacyNotice, showPrivacySettings } from "./privacyNotice";
 
 import { Template, getTemplates, scaffoldTemplate } from "./templateUtils";
+import { getFlowImportEdits, isFlydePath } from "./flowImports";
 
 // the application insights key (also known as instrumentation key)
 
@@ -28,10 +29,74 @@ let process: execa.ExecaChildProcess | undefined;
 
 const FLYDE_DEFAULT_SERVER_PORT = 8545;
 
+async function updateFlowImports({ files }: vscode.FileRenameEvent) {
+  const moves = [];
+  for (const { oldUri, newUri } of files) {
+    if (oldUri.scheme !== "file" || newUri.scheme !== "file") {
+      continue;
+    }
+    if (!isFlydePath(oldUri.fsPath)) {
+      const directory = await vscode.workspace.fs.stat(newUri).then(
+        ({ type }) => (type & vscode.FileType.Directory) !== 0,
+        () => false
+      );
+      if (!directory) {
+        continue;
+      }
+    }
+    moves.push({ oldPath: oldUri.fsPath, newPath: newUri.fsPath });
+  }
+  if (!moves.length) {
+    return;
+  }
+
+  const flows = vscode.workspace.workspaceFolders?.length
+    ? await vscode.workspace.findFiles(
+        "**/*.flyde",
+        "**/{node_modules,.git,dist,build}/**"
+      )
+    : vscode.workspace.textDocuments
+        .filter((doc) => doc.fileName.endsWith(".flyde"))
+        .map((doc) => doc.uri);
+  const documents = await Promise.allSettled(
+    flows
+      .filter((uri) => uri.scheme === "file")
+      .map((uri) => vscode.workspace.openTextDocument(uri))
+  );
+  const edit = new vscode.WorkspaceEdit();
+  for (const result of documents) {
+    if (result.status === "rejected" || result.value.isClosed) {
+      continue;
+    }
+    const doc = result.value;
+    try {
+      const changes = getFlowImportEdits(doc.getText(), doc.uri.fsPath, moves);
+      for (const { start, end, text } of changes) {
+        const range = new vscode.Range(
+          doc.positionAt(start),
+          doc.positionAt(end)
+        );
+        edit.replace(doc.uri, range, text);
+      }
+    } catch (error) {
+      console.warn(`Could not update Flyde imports in ${doc.uri.fsPath}`, error);
+    }
+  }
+  if (edit.size && !(await vscode.workspace.applyEdit(edit))) {
+    vscode.window.showWarningMessage(
+      "Could not update Flyde imports after moving files."
+    );
+  }
+}
+
 export function activate(context: vscode.ExtensionContext) {
   // eslint-disable-next-line @typescript-eslint/naming-convention
   const { Uri } = vscode;
   const { fs } = vscode.workspace;
+
+  context.subscriptions.push(
+    vscode.workspace.onDidRenameFiles(updateFlowImports)
+  );
 
   const firstWorkspace =
     vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
