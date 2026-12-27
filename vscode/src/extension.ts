@@ -3,6 +3,7 @@
 import * as vscode from "vscode";
 
 import { FlydeEditorEditorProvider } from "./flydeEditor";
+import { planRename } from "./renameFiles";
 import * as execa from "execa";
 
 var fp = require("find-free-port");
@@ -32,6 +33,12 @@ export function activate(context: vscode.ExtensionContext) {
   // eslint-disable-next-line @typescript-eslint/naming-convention
   const { Uri } = vscode;
   const { fs } = vscode.workspace;
+
+  context.subscriptions.push(
+    vscode.workspace.onWillRenameFiles((event) => {
+      event.waitUntil(planRename(vscode, event));
+    })
+  );
 
   const firstWorkspace =
     vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
