@@ -63,6 +63,17 @@ export async function run(): Promise<void> {
     console.log("PASS: legacy imports follow file/directory renames and undo; package bindings unchanged");
     if (process.env.FLYDE_TRACE === "1") console.log("FLYDE_TRACE " + JSON.stringify({ stage: "After undo: lib restored, unsaved edit retained", modern: document.getText(), legacy: legacy.getText() }));
     await pause();
+
+    await fs.mkdir(uri(".shared").fsPath);
+    const hide = new vscode.WorkspaceEdit();
+    hide.renameFile(uri("lib/child.flyde"), uri(".shared/child.flyde"));
+    assert.ok(await vscode.workspace.applyEdit(hide));
+    const reference = parse(document.getText()).node.instances[0].source.data;
+    assert.strictEqual(reference, "./.shared/child.flyde");
+    const child = await vscode.workspace.openTextDocument(uri(reference));
+    assert.strictEqual(child.getText(), "node: {}\n");
+    assert.deepStrictEqual(parse(legacy.getText()).imports, { "@flyde/nodes": [], [reference]: ["Child"] });
+    console.log("PASS: both formats resolve the moved child in a dotted directory");
   } finally {
     subscriptions.forEach(item => item.dispose());
   }
