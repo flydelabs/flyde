@@ -134,7 +134,7 @@ export class FlydeEditorEditorProvider
 
     const relative = path.relative(fileRoot, document.fileName);
 
-    let lastSaveBy = "";
+    let applyingWebviewEdit = false;
 
     let lastFlow: FlydeFlow;
 
@@ -388,8 +388,12 @@ export class FlydeEditorEditorProvider
                 // replacing everything for simplicity. TODO - pass only delta changes
                 const range = new vscode.Range(0, 0, document.lineCount, 0);
                 edit.replace(document.uri, range, serialized);
-                lastSaveBy = webviewId;
-                await vscode.workspace.applyEdit(edit);
+                applyingWebviewEdit = true;
+                try {
+                  await vscode.workspace.applyEdit(edit);
+                } finally {
+                  applyingWebviewEdit = false;
+                }
                 messageResponse(event, undefined);
                 break;
               }
@@ -751,13 +755,23 @@ export class FlydeEditorEditorProvider
       (e) => {
         const isSameUri = e.document.uri.toString() === document.uri.toString();
 
-        if (isSameUri && lastSaveBy !== webviewId) {
-          const raw = document.getText();
-          const flow: FlydeFlow = deserializeFlow(raw, fullDocumentPath);
+        if (isSameUri && !applyingWebviewEdit && e.contentChanges.length) {
+          const flow = tryOrThrow(
+            () => deserializeFlow(document.getText(), fullDocumentPath),
+            "Failed to deserialize flow"
+          );
+          if (flow instanceof Error) {
+            return;
+          }
+          lastFlow = flow;
+          const node = resolveEditorNode(
+            lastFlow.node,
+            createNodeFinderWithOverrides(fullDocumentPath)
+          );
           webviewPanel.webview.postMessage({
             type: "onExternalFlowChange",
             requestId: "TODO-cuid",
-            params: { flow },
+            params: { flow: { node } },
             source: "extension",
           });
         }
