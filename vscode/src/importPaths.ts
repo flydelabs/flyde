@@ -26,7 +26,7 @@ export function rewriteImportPaths(text: string, file: string, moves: readonly P
     let relative = path.relative(path.dirname(newFile), newTarget);
     if (path.isAbsolute(relative)) return original;
     relative = relative.split(path.sep).join("/");
-    if (!relative.startsWith(".")) relative = "./" + relative;
+    if (!relative.startsWith("./") && !relative.startsWith("../")) relative = "./" + relative;
     return relative;
   };
   const imports = document.get("imports", true);

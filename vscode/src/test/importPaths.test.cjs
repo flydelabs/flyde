@@ -18,6 +18,13 @@ const file = p => path.join(root, p);
 const move = (a, b) => ({ oldPath: file(a), newPath: file(b) });
 const flow = data => `# keep this comment\nnode:\n  instances:\n    - source:\n        type: file\n        data: ${data} # reference\n`;
 const target = text => yaml.parse(text).node.instances[0].source.data;
+test('keeps a bare file reference explicitly relative when both flows move into a dotted subtree', () => {
+  const result = rewriteImportPaths(flow('ChildFlow.flyde'), file('Parent.flyde'), [
+    move('Parent.flyde', 'app/Parent.flyde'),
+    move('ChildFlow.flyde', 'app/.shared/ChildFlow.flyde'),
+  ]);
+  assert.equal(target(result), './.shared/ChildFlow.flyde');
+});
 test('updates a referenced file and preserves comments', () => {
   const result = rewriteImportPaths(flow('./child.flyde'), file('main.flyde'), [move('child.flyde', 'lib/child.flyde')]);
   assert.equal(target(result), './lib/child.flyde');
